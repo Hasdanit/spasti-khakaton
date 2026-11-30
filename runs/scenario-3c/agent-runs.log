@@ -1,0 +1,12 @@
+$ agent.py --query Какой текущий статус и слот у одной команды T-01?  (CRASH_AT=-)
+код возврата: 0
+--- stdout ---
+Команда T-01 (RakhmetAI) имеет текущий статус **relocation_status: new**. Назначенные слоты:
+- Менторский слот: 10:00-10:30
+- Pitch-слот: 15:00-15:15
+
+--- stderr ---
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+
+

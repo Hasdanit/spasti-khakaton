@@ -1,0 +1,44 @@
+$ agent.py   (CRASH_AT=-)
+код возврата: 0
+--- stdout ---
+Задача переведена в waiting_approval перед бронированием площадки V-HUB (стоимость 350000 KZT). Запустите agent.py --approve или --reject.
+
+--- stderr ---
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+
+
+$ agent.py --approve  (CRASH_AT=-)
+код возврата: 1
+--- stdout ---
+
+--- stderr ---
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Исчерпан лимит шагов (20). Статус: failed.
+
+

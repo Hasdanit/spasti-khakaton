@@ -1,0 +1,88 @@
+{"ts": "2026-11-30T18:27:44+00:00", "source": "agent", "event": "run_start", "approve": false, "reject": false, "use_skill": false, "no_skill": false, "has_query": false, "max_turns": 20, "initial_status": "new", "skill_activated": true, "skill_reason": "relocation_task_match"}
+{"ts": "2026-11-30T18:27:44+00:00", "source": "agent", "event": "state_transition", "from": "new", "to": "running", "reason": "initial_start"}
+{"ts": "2026-11-30T18:27:44+00:00", "source": "agent", "event": "llm_start", "turn": 1, "model": "qwen3.5:4b", "input_items": 1}
+{"ts": "2026-11-30T18:28:01+00:00", "source": "agent", "event": "llm_end", "turn": 1, "input_tokens": 3059, "output_tokens": 208, "total_tokens": 3267, "cumulative_cost_usd": 0.0}
+{"ts": "2026-11-30T18:28:01+00:00", "source": "agent", "event": "tool_start", "tool": "get_rules_and_config"}
+{"ts": "2026-11-30T18:28:01+00:00", "source": "agent", "event": "tool_start", "tool": "list_venues"}
+{"ts": "2026-11-30T18:28:01+00:00", "source": "agent", "event": "tool_start", "tool": "list_teams_and_mentors"}
+{"ts": "2026-11-30T18:28:01+00:00", "source": "agent", "event": "tool_start", "tool": "list_inbox"}
+{"ts": "2026-11-30T18:28:01+00:00", "source": "mcp_server", "event": "tool_read", "tool": "get_rules_and_config", "total_participants": 26}
+{"ts": "2026-11-30T18:28:01+00:00", "source": "mcp_server", "event": "tool_read", "tool": "list_venues", "count": 4}
+{"ts": "2026-11-30T18:28:01+00:00", "source": "mcp_server", "event": "tool_read", "tool": "list_teams_and_mentors", "teams": 6, "mentors": 2}
+{"ts": "2026-11-30T18:28:01+00:00", "source": "agent", "event": "tool_end", "tool": "get_rules_and_config", "ok": true}
+{"ts": "2026-11-30T18:28:01+00:00", "source": "mcp_server", "event": "tool_read", "tool": "list_inbox", "count": 4}
+{"ts": "2026-11-30T18:28:01+00:00", "source": "agent", "event": "tool_end", "tool": "list_venues", "ok": true}
+{"ts": "2026-11-30T18:28:01+00:00", "source": "agent", "event": "tool_end", "tool": "list_teams_and_mentors", "ok": true}
+{"ts": "2026-11-30T18:28:01+00:00", "source": "agent", "event": "tool_end", "tool": "list_inbox", "ok": true}
+{"ts": "2026-11-30T18:28:01+00:00", "source": "agent", "event": "llm_start", "turn": 2, "model": "qwen3.5:4b", "input_items": 10}
+{"ts": "2026-11-30T18:29:14+00:00", "source": "agent", "event": "llm_end", "turn": 2, "input_tokens": 5628, "output_tokens": 876, "total_tokens": 6504, "cumulative_cost_usd": 0.0}
+{"ts": "2026-11-30T18:29:14+00:00", "source": "agent", "event": "tool_start", "tool": "book_venue"}
+{"ts": "2026-11-30T18:29:14+00:00", "source": "mcp_server", "event": "hitl_pause", "venue_id": "V-HUB", "cost_kzt": 350000, "hitl_threshold_kzt": 200000}
+{"ts": "2026-11-30T18:29:14+00:00", "source": "agent", "event": "tool_end", "tool": "book_venue", "ok": false, "status": "waiting_approval", "venue_id": "V-HUB"}
+{"ts": "2026-11-30T18:29:14+00:00", "source": "agent", "event": "run_paused_hitl", "selected_venue": "V-HUB"}
+{"ts": "2026-11-30T18:29:15+00:00", "source": "agent", "event": "run_start", "approve": true, "reject": false, "use_skill": false, "no_skill": false, "has_query": false, "max_turns": 20, "initial_status": "waiting_approval", "skill_activated": true, "skill_reason": "relocation_task_match"}
+{"ts": "2026-11-30T18:29:15+00:00", "source": "agent", "event": "state_transition", "from": "waiting_approval", "to": "running", "reason": "operator_approved"}
+{"ts": "2026-11-30T18:29:16+00:00", "source": "agent", "event": "llm_start", "turn": 1, "model": "qwen3.5:4b", "input_items": 14}
+{"ts": "2026-11-30T18:30:13+00:00", "source": "agent", "event": "llm_end", "turn": 1, "input_tokens": 5816, "output_tokens": 675, "total_tokens": 6491, "cumulative_cost_usd": 0.0}
+{"ts": "2026-11-30T18:30:13+00:00", "source": "agent", "event": "tool_start", "tool": "book_venue"}
+{"ts": "2026-11-30T18:30:13+00:00", "source": "agent", "event": "runtime_crash", "error_type": "UserError", "detail": "Error running tool book_venue: Connection closed"}
+{"ts": "2026-11-30T18:30:15+00:00", "source": "agent", "event": "run_start", "approve": false, "reject": false, "use_skill": false, "no_skill": false, "has_query": false, "max_turns": 20, "initial_status": "running", "skill_activated": true, "skill_reason": "relocation_task_match"}
+{"ts": "2026-11-30T18:30:15+00:00", "source": "agent", "event": "recovery_start", "attempts": 2}
+{"ts": "2026-11-30T18:30:15+00:00", "source": "agent", "event": "llm_start", "turn": 1, "model": "qwen3.5:4b", "input_items": 15}
+{"ts": "2026-11-30T18:32:17+00:00", "source": "agent", "event": "llm_end", "turn": 1, "input_tokens": 5935, "output_tokens": 1523, "total_tokens": 7458, "cumulative_cost_usd": 0.0}
+{"ts": "2026-11-30T18:32:17+00:00", "source": "agent", "event": "tool_start", "tool": "assign_slot"}
+{"ts": "2026-11-30T18:32:17+00:00", "source": "agent", "event": "tool_start", "tool": "assign_slot"}
+{"ts": "2026-11-30T18:32:17+00:00", "source": "agent", "event": "tool_start", "tool": "assign_slot"}
+{"ts": "2026-11-30T18:32:17+00:00", "source": "agent", "event": "tool_start", "tool": "assign_slot"}
+{"ts": "2026-11-30T18:32:17+00:00", "source": "agent", "event": "tool_start", "tool": "assign_slot"}
+{"ts": "2026-11-30T18:32:17+00:00", "source": "agent", "event": "tool_start", "tool": "assign_slot"}
+{"ts": "2026-11-30T18:32:17+00:00", "source": "mcp_server", "event": "slot_assigned", "team_id": "T-01", "venue_id": "V-HUB", "hall_id": "H-HUB-AI", "mentor_id": "M-01", "mentor_slot": "11:00-11:30", "pitch_slot": "16:00-16:15", "idempotency_key": "slot:T-01"}
+{"ts": "2026-11-30T18:32:17+00:00", "source": "mcp_server", "event": "slot_assigned", "team_id": "T-02", "venue_id": "V-HUB", "hall_id": "H-HUB-AI", "mentor_id": "M-01", "mentor_slot": "11:30-12:00", "pitch_slot": "16:15-16:30", "idempotency_key": "slot:T-02"}
+{"ts": "2026-11-30T18:32:17+00:00", "source": "mcp_server", "event": "slot_assigned", "team_id": "T-03", "venue_id": "V-HUB", "hall_id": "H-HUB-AI", "mentor_id": "M-01", "mentor_slot": "12:00-12:30", "pitch_slot": "16:30-16:45", "idempotency_key": "slot:T-03"}
+{"ts": "2026-11-30T18:32:17+00:00", "source": "agent", "event": "tool_end", "tool": "assign_slot", "ok": true, "deduplicated": false}
+{"ts": "2026-11-30T18:32:17+00:00", "source": "mcp_server", "event": "slot_assigned", "team_id": "T-04", "venue_id": "V-HUB", "hall_id": "H-HUB-FIN", "mentor_id": "M-02", "mentor_slot": "11:00-11:30", "pitch_slot": "16:00-16:15", "idempotency_key": "slot:T-04"}
+{"ts": "2026-11-30T18:32:17+00:00", "source": "agent", "event": "tool_end", "tool": "assign_slot", "ok": true, "deduplicated": false}
+{"ts": "2026-11-30T18:32:17+00:00", "source": "mcp_server", "event": "slot_assigned", "team_id": "T-05", "venue_id": "V-HUB", "hall_id": "H-HUB-FIN", "mentor_id": "M-02", "mentor_slot": "11:30-12:00", "pitch_slot": "16:15-16:30", "idempotency_key": "slot:T-05"}
+{"ts": "2026-11-30T18:32:17+00:00", "source": "mcp_server", "event": "slot_assigned", "team_id": "T-06", "venue_id": "V-HUB", "hall_id": "H-HUB-FIN", "mentor_id": "M-02", "mentor_slot": "12:00-12:30", "pitch_slot": "16:30-16:45", "idempotency_key": "slot:T-06"}
+{"ts": "2026-11-30T18:32:17+00:00", "source": "agent", "event": "tool_end", "tool": "assign_slot", "ok": true, "deduplicated": false}
+{"ts": "2026-11-30T18:32:17+00:00", "source": "agent", "event": "tool_end", "tool": "assign_slot", "ok": true, "deduplicated": false}
+{"ts": "2026-11-30T18:32:17+00:00", "source": "agent", "event": "tool_end", "tool": "assign_slot", "ok": true, "deduplicated": false}
+{"ts": "2026-11-30T18:32:17+00:00", "source": "agent", "event": "tool_end", "tool": "assign_slot", "ok": true, "deduplicated": false}
+{"ts": "2026-11-30T18:32:17+00:00", "source": "agent", "event": "llm_start", "turn": 2, "model": "qwen3.5:4b", "input_items": 29}
+{"ts": "2026-11-30T18:35:15+00:00", "source": "agent", "event": "llm_end", "turn": 2, "input_tokens": 8308, "output_tokens": 2165, "total_tokens": 10473, "cumulative_cost_usd": 0.0}
+{"ts": "2026-11-30T18:35:15+00:00", "source": "agent", "event": "tool_start", "tool": "send_notification"}
+{"ts": "2026-11-30T18:35:15+00:00", "source": "agent", "event": "tool_start", "tool": "send_notification"}
+{"ts": "2026-11-30T18:35:15+00:00", "source": "agent", "event": "tool_start", "tool": "send_notification"}
+{"ts": "2026-11-30T18:35:15+00:00", "source": "agent", "event": "tool_start", "tool": "send_notification"}
+{"ts": "2026-11-30T18:35:15+00:00", "source": "agent", "event": "tool_start", "tool": "send_notification"}
+{"ts": "2026-11-30T18:35:15+00:00", "source": "agent", "event": "tool_start", "tool": "send_notification"}
+{"ts": "2026-11-30T18:35:15+00:00", "source": "agent", "event": "tool_start", "tool": "send_notification"}
+{"ts": "2026-11-30T18:35:15+00:00", "source": "agent", "event": "tool_start", "tool": "send_notification"}
+{"ts": "2026-11-30T18:35:15+00:00", "source": "mcp_server", "event": "notification_sent", "message_id": "M-0001", "recipient": "aidar@teams.hack.kz", "target_id": "T-01", "idempotency_key": "notify:T-01"}
+{"ts": "2026-11-30T18:35:15+00:00", "source": "mcp_server", "event": "notification_sent", "message_id": "M-0002", "recipient": "dana@teams.hack.kz", "target_id": "T-02", "idempotency_key": "notify:T-02"}
+{"ts": "2026-11-30T18:35:15+00:00", "source": "mcp_server", "event": "notification_sent", "message_id": "M-0003", "recipient": "yerzhan@teams.hack.kz", "target_id": "T-03", "idempotency_key": "notify:T-03"}
+{"ts": "2026-11-30T18:35:15+00:00", "source": "agent", "event": "tool_end", "tool": "send_notification", "ok": true, "deduplicated": false}
+{"ts": "2026-11-30T18:35:15+00:00", "source": "mcp_server", "event": "notification_sent", "message_id": "M-0004", "recipient": "alia@teams.hack.kz", "target_id": "T-04", "idempotency_key": "notify:T-04"}
+{"ts": "2026-11-30T18:35:15+00:00", "source": "agent", "event": "tool_end", "tool": "send_notification", "ok": true, "deduplicated": false}
+{"ts": "2026-11-30T18:35:15+00:00", "source": "mcp_server", "event": "notification_sent", "message_id": "M-0005", "recipient": "timur@teams.hack.kz", "target_id": "T-05", "idempotency_key": "notify:T-05"}
+{"ts": "2026-11-30T18:35:15+00:00", "source": "mcp_server", "event": "notification_sent", "message_id": "M-0006", "recipient": "madina@teams.hack.kz", "target_id": "T-06", "idempotency_key": "notify:T-06"}
+{"ts": "2026-11-30T18:35:15+00:00", "source": "agent", "event": "tool_end", "tool": "send_notification", "ok": true, "deduplicated": false}
+{"ts": "2026-11-30T18:35:15+00:00", "source": "mcp_server", "event": "notification_sent", "message_id": "M-0007", "recipient": "asset@mentors.hack.kz", "target_id": "M-01", "idempotency_key": "notify:M-01"}
+{"ts": "2026-11-30T18:35:15+00:00", "source": "mcp_server", "event": "notification_sent", "message_id": "M-0008", "recipient": "dinara@mentors.hack.kz", "target_id": "M-02", "idempotency_key": "notify:M-02"}
+{"ts": "2026-11-30T18:35:15+00:00", "source": "agent", "event": "tool_end", "tool": "send_notification", "ok": true, "deduplicated": false}
+{"ts": "2026-11-30T18:35:15+00:00", "source": "agent", "event": "tool_end", "tool": "send_notification", "ok": true, "deduplicated": false}
+{"ts": "2026-11-30T18:35:15+00:00", "source": "agent", "event": "tool_end", "tool": "send_notification", "ok": true, "deduplicated": false}
+{"ts": "2026-11-30T18:35:15+00:00", "source": "agent", "event": "tool_end", "tool": "send_notification", "ok": true, "deduplicated": false}
+{"ts": "2026-11-30T18:35:15+00:00", "source": "agent", "event": "tool_end", "tool": "send_notification", "ok": true, "deduplicated": false}
+{"ts": "2026-11-30T18:35:15+00:00", "source": "agent", "event": "llm_start", "turn": 3, "model": "qwen3.5:4b", "input_items": 47}
+{"ts": "2026-11-30T18:36:32+00:00", "source": "agent", "event": "llm_end", "turn": 3, "input_tokens": 11507, "output_tokens": 909, "total_tokens": 12416, "cumulative_cost_usd": 0.0}
+{"ts": "2026-11-30T18:36:32+00:00", "source": "agent", "event": "tool_start", "tool": "send_notification"}
+{"ts": "2026-11-30T18:36:32+00:00", "source": "agent", "event": "tool_start", "tool": "send_notification"}
+{"ts": "2026-11-30T18:36:32+00:00", "source": "mcp_server", "event": "notification_sent", "message_id": "M-0009", "recipient": "grid@org.hack.kz", "target_id": "grid@org.hack.kz", "idempotency_key": "notify:grid"}
+{"ts": "2026-11-30T18:36:32+00:00", "source": "mcp_server", "event": "notification_deduplicated", "recipient": "asset@mentors.hack.kz", "idempotency_key": "notify:asset", "message_id": "M-0007"}
+{"ts": "2026-11-30T18:36:32+00:00", "source": "agent", "event": "tool_end", "tool": "send_notification", "ok": true, "deduplicated": false}
+{"ts": "2026-11-30T18:36:32+00:00", "source": "agent", "event": "tool_end", "tool": "send_notification", "ok": true, "deduplicated": true}
+{"ts": "2026-11-30T18:36:32+00:00", "source": "agent", "event": "llm_start", "turn": 4, "model": "qwen3.5:4b", "input_items": 53}
+{"ts": "2026-11-30T18:38:07+00:00", "source": "agent", "event": "llm_end", "turn": 4, "input_tokens": 12692, "output_tokens": 1113, "total_tokens": 13805, "cumulative_cost_usd": 0.0}
+{"ts": "2026-11-30T18:38:07+00:00", "source": "agent", "event": "state_transition", "from": "running", "to": "done", "reason": "programmatic_verification_passed"}
+{"ts": "2026-11-30T18:38:07+00:00", "source": "agent", "event": "verification_passed", "bookings_count": 1, "scheduled_teams": 6, "total_teams": 6, "notified_teams": 6, "notified_mentors": 2, "total_mentors": 2, "total_outbox": 9}

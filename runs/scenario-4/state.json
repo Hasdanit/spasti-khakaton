@@ -1,0 +1,26 @@
+{
+  "status": "failed",
+  "attempts": 2,
+  "decision": "approve",
+  "selected_venue": "V-HUB",
+  "skill_activated": true,
+  "bulletin": "",
+  "checkpoint": {
+    "stage": "booking_failed",
+    "venue_id": "V-HUB",
+    "error": "no_capacity"
+  },
+  "token_usage": {
+    "provider": "ollama",
+    "model": "qwen3.5:4b",
+    "requests": 22,
+    "input_tokens": 217584,
+    "output_tokens": 7643,
+    "total_tokens": 225227,
+    "estimated_cost_usd": 0.0
+  },
+  "last_error": {
+    "error": "max_turns_exceeded",
+    "detail": "Max turns (20) exceeded"
+  }
+}

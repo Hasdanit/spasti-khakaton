@@ -1,0 +1,9 @@
+{"ts": "2026-11-30T18:58:13+00:00", "source": "agent", "event": "run_start", "approve": false, "reject": false, "use_skill": false, "no_skill": false, "has_query": true, "max_turns": 20, "initial_status": "new", "skill_activated": false, "skill_reason": "single_query_lookup"}
+{"ts": "2026-11-30T18:58:14+00:00", "source": "agent", "event": "llm_start", "turn": 1, "model": "qwen3.5:4b", "input_items": 1}
+{"ts": "2026-11-30T18:58:24+00:00", "source": "agent", "event": "llm_end", "turn": 1, "input_tokens": 810, "output_tokens": 127, "total_tokens": 937, "cumulative_cost_usd": 0.0}
+{"ts": "2026-11-30T18:58:24+00:00", "source": "agent", "event": "tool_start", "tool": "get_team_info"}
+{"ts": "2026-11-30T18:58:24+00:00", "source": "mcp_server", "event": "tool_read", "tool": "get_team_info", "team_id": "T-01"}
+{"ts": "2026-11-30T18:58:24+00:00", "source": "agent", "event": "tool_end", "tool": "get_team_info", "ok": true}
+{"ts": "2026-11-30T18:58:24+00:00", "source": "agent", "event": "llm_start", "turn": 2, "model": "qwen3.5:4b", "input_items": 4}
+{"ts": "2026-11-30T18:58:38+00:00", "source": "agent", "event": "llm_end", "turn": 2, "input_tokens": 1064, "output_tokens": 179, "total_tokens": 1243, "cumulative_cost_usd": 0.0}
+{"ts": "2026-11-30T18:58:38+00:00", "source": "agent", "event": "query_completed", "answer_len": 149}
