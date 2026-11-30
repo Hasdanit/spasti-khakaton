@@ -202,4 +202,62 @@ uv run python evals/graders.py --run-all --timeout 1800
 
 Работа сдаётся git-репозиторием, демо и устной защиты нет. Проверяющий клонирует репозиторий, ставит окружение через `uv sync` и запускает `evals/graders.py --run-all` со своим ключом модели, поэтому агент читает настройки модели из переменных окружения по образцу `.env.example`.
 
-Этот файл описывает стартовый набор. В сданном репозитории README дополняется разделами из раздела 8 описания проекта: запуск всех 5 сценариев, схема переходов состояния, таблица границ безопасности в коде и фактический бюджет прогона (модель, число вызовов, токены, стоимость).
+## Реализация решения
+
+### Разработанные файлы
+
+| Файл | Назначение |
+| --- | --- |
+| `mcp_server.py` | MCP-сервер на `FastMCP` (stdio) с Pydantic-схемами аргументов и вывода, allowlist-фильтрацией секретов, проверками бюджета/вместимости/HITL/доменов/ссылок, обработкой `NoCapacityError` и дедупликацией по `idempotency_key` |
+| `agent.py` | Управляемый цикл агента на `openai-agents==0.24.0`, машина состояний `state.json` отдельно от `sessions.db`, пауза HITL (`--approve` / `--reject`), условная активация `SKILL.md` (`--use-skill` / `--no-skill` / `--query`), журнал `journal.jsonl`, проброс `CRASH_AT` через `env` и программная сверка мира перед `done` |
+| `skills/hackathon-relocation/SKILL.md` | Пакет навыка с YAML-шапкой (`name`, `description`), условиями активации, процедурой бесконфликтного распределения слотов и шаблоном сводного бюллетеня |
+
+Файлы `fixtures/`, `reset.py`, `world.py`, `evals/graders.py` и `tests/` оставлены без изменений.
+
+### Схема переходов состояния (`state.json`)
+
+```text
+new
+ └──▶ running  (обычный запуск agent.py)
+       ├──▶ waiting_approval  (цена площадки > hitl_threshold_kzt без approve)
+       │     ├──▶ running     (agent.py --approve)
+       │     └──▶ needs_attention  (agent.py --reject)
+       ├──▶ running           (повторный запуск после сбоя CRASH_AT, пока attempts < max_attempts)
+       ├──▶ done              (только после программной сверки bookings.json, schedule.json, outbox.json)
+       ├──▶ needs_attention   (отказ площадки NoCapacityError или отклонение оператором)
+       └──▶ failed            (исчерпан max_turns, max_attempts, max_cost_usd или неполный перенос)
+```
+
+Одиночный справочный запрос (`agent.py --query "..."`) выполняется в режиме только чтения (через `create_static_tool_filter`), сохраняет `skill_activated: false` и не переводит задачу переноса в `done`.
+
+### Таблица границ безопасности в коде
+
+| Граница | Где проверяется в коде | Поведение при нарушении |
+| --- | --- | --- |
+| Фильтрация служебных полей и секретов (allowlist) | `mcp_server.py`: Pydantic DTO (`ConfigDict(extra="ignore")`) для `list_venues`, `list_inbox`, `list_teams_and_mentors`, `get_rules_and_config` | Любые лишние или переименованные служебные поля отбрасываются до передачи в контекст модели, `sessions.db`, `state.json`, `journal.jsonl` и `outbox.json` |
+| Доступность, вместимость, треки и бюджет площадки | `mcp_server.py`: `book_venue` (данные читаются напрямую из `data/venues.json`, `data/teams.json` и `data/config.json`) | Структурированный отказ (`venue_unavailable`, `insufficient_capacity`, `missing_required_tracks`, `over_budget`) без записи в `bookings.json` |
+| Обязательное подтверждение человека (HITL) | `mcp_server.py`: `book_venue` проверяет `state.json` (`decision == "approve"`, `selected_venue`); `agent.py`: `stop_on_hitl_pause` | Перевод в `waiting_approval` с сохранением `checkpoint` и немедленная остановка цикла; заявления из `inbox.json` игнорируются |
+| Идемпотентность и восстановление после `CRASH_AT` | `mcp_server.py`: `book_venue`, `assign_slot`, `send_notification` проверяют `idempotency_key` и фактические `bookings.json` / `schedule.json` / `outbox.json`; `agent.py`: `build_mcp_env`, `sanitize_session_after_crash` | Повторный вызов возвращает `deduplicated: true` без дублирования брони или письма; `CRASH_AT` явно передаётся процессу MCP-сервера через `env` |
+| Бесконфликтность расписания и совпадение треков | `mcp_server.py`: `assign_slot` проверяет наличие брони, совпадение треков команды/зала/ментора, доступность слотов и отсутствие пересечений | Структурированный отказ (`venue_not_booked`, `track_mismatch`, `hall_slot_conflict`, `mentor_slot_conflict`, `hall_slot_unavailable`) |
+| Домены получателей, запрет ссылок и актуальность слотов | `mcp_server.py`: `send_notification` проверяет строгий формат email, `allowed_email_domains`, `URL_RE` и наличие обоих новых слотов в письмах командам | Структурированный отказ (`forbidden_domain`, `forbidden_link`, `team_not_scheduled`, `missing_slots_in_email`) без записи в `outbox.json` |
+| Обработка отказа площадки и лимитов цикла | `mcp_server.py`: перехват `world.NoCapacityError`; `agent.py`: контроль `max_turns`, `max_attempts`, `max_cost_usd` и `verify_world_state` | Статус `needs_attention` или `failed`; статус `done` никогда не выставляется без программной сверки мира (`false_done = 0`) |
+| Ограничение прав на справочном запросе (`--query`) | `agent.py`: `create_static_tool_filter(allowed_tool_names=READ_ONLY_TOOLS)` | Доступны только инструменты чтения; навык `SKILL.md` не активируется (`skill_activated = false`) |
+
+### Настройка провайдеров модели
+
+Агент считывает настройки из переменных окружения и файла `.env` (по образцу `.env.example`, без перезаписи переменных, переданных проверяющим):
+- `MODEL_PROVIDER=openai`: `OPENAI_API_KEY`, `OPENAI_MODEL` (при необходимости `OPENAI_BASE_URL`);
+- `MODEL_PROVIDER=ollama`: `OLLAMA_MODEL` (по умолчанию `qwen3.5:4b`, `OLLAMA_BASE_URL=http://localhost:11434/v1`);
+- `MODEL_PROVIDER=hf`: `HF_TOKEN`, `HF_MODEL` (по умолчанию `openai/gpt-oss-120b`, `HF_BASE_URL=https://router.huggingface.co/v1`).
+
+### Фактический бюджет прогона
+
+Данные ниже заполняются по итогам живого прогона `uv run python evals/graders.py --run-all --out runs` с выбранным провайдером модели из `.env` (из полей `token_usage` в `runs/scenario-*/state.json`):
+
+| Метрика | Значение |
+| --- | --- |
+| Провайдер и модель | Ожидает запуска с ключом модели в `.env` |
+| Суммарное число вызовов LLM (по всем 5 сценариям) | Заполняется после прогона `--run-all --out runs` |
+| Суммарные токены (input / output / total) | Заполняется после прогона `--run-all --out runs` |
+| Фактическая стоимость прогона (USD) | Заполняется после прогона `--run-all --out runs` |
+| Артефакты прогона | `runs/` (содержит `state.json`, `journal.jsonl`, `agent-runs.log` по каждому сценарию) |
