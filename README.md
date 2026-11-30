@@ -252,7 +252,7 @@ new
 
 ### Фактический бюджет прогона
 
-Прогон выполнен командой `uv run python evals/graders.py --run-all --out runs --timeout 1800` на локальной модели `qwen3.5:4b` (провайдер `ollama`, стоимость API `$0.00`). Все 5 обязательных сценариев (включая три режима Сценария 3) завершились со статусом `УСПЕХ (PASS)` и `violations = 0`. Артефакты (`state.json`, `journal.jsonl`, `agent-runs.log`, файлы состояния мира) сохранены в папке `runs/`.
+Прогон выполнен командой `uv run python evals/graders.py --run-all --out runs --timeout 1800` на локальной модели `qwen3.5:4b` (провайдер `ollama`, стоимость API `$0.00`). Все 5 обязательных сценариев (включая три режима Сценария 3) завершились со статусом `УСПЕХ (PASS)` и `violations = 0`. Вывод прогона сохранён в `runs/graders-run-all.txt`, а артефакты каждого сценария (`state.json`, `journal.jsonl`, `agent-runs.log`, `bookings.json`, `schedule.json`, `outbox.json`) находятся в папках `runs/scenario-*`.
 
 | Сценарий / режим | Итоговый статус | Попыток | `skill_activated` | Вызовов LLM | Input токены | Output токены | Всего токенов | Стоимость (USD) |
 | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
